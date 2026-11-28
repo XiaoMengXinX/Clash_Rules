@@ -1736,6 +1736,9 @@ rules:
   - RULE-SET,本地-Tailscale,本地,no-resolve
   - RULE-SET,下载工具,下载工具,no-resolve
 
+  # ===== 禁止 QUIC（UDP/443）=====
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
   # ===== 广告 =====
   - RULE-SET,BanAD,广告,no-resolve
   - RULE-SET,BanProgramAD,广告,no-resolve
